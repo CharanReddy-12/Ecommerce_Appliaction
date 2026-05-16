@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NexTech – Sign Up</title>
+  <link rel="stylesheet" href="signup.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <div class="orbs">
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+  </div>
+
+  <div class="auth-container">
+    <div class="auth-brand">
+      <a href="index.html" class="logo"><i class="fas fa-bolt"></i> NexTech</a>
+      <p class="brand-tagline">The Future of Electronics Shopping</p>
+      <div class="brand-features">
+        <div class="feat"><i class="fas fa-shield-alt"></i><span>Secure Shopping</span></div>
+        <div class="feat"><i class="fas fa-shipping-fast"></i><span>Fast Delivery</span></div>
+        <div class="feat"><i class="fas fa-undo"></i><span>Easy Returns</span></div>
+      </div>
+    </div>
+
+    <div class="auth-card">
+      <h2>Create Account</h2>
+      <p class="sub">Join millions of tech enthusiasts</p>
+
+      <form id="signupForm" novalidate>
+        <div class="form-row">
+          <div class="field-group">
+            <label>First Name</label>
+            <div class="input-wrap">
+              <i class="fas fa-user"></i>
+              <input type="text" id="firstName" placeholder="John" />
+            </div>
+            <span class="err" id="firstNameErr"></span>
+          </div>
+          <div class="field-group">
+            <label>Last Name</label>
+            <div class="input-wrap">
+              <i class="fas fa-user"></i>
+              <input type="text" id="lastName" placeholder="Doe" />
+            </div>
+            <span class="err" id="lastNameErr"></span>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label>Email Address</label>
+          <div class="input-wrap">
+            <i class="fas fa-envelope"></i>
+            <input type="email" id="signupEmail" placeholder="john@example.com" />
+          </div>
+          <span class="err" id="emailErr"></span>
+        </div>
+
+        <div class="field-group">
+          <label>Phone Number</label>
+          <div class="input-wrap">
+            <i class="fas fa-phone"></i>
+            <input type="tel" id="phone" placeholder="+91 9876543210" />
+          </div>
+          <span class="err" id="phoneErr"></span>
+        </div>
+
+        <div class="field-group">
+          <label>Password</label>
+          <div class="input-wrap">
+            <i class="fas fa-lock"></i>
+            <input type="password" id="signupPassword" placeholder="Min 8 characters" />
+            <button type="button" class="eye-btn" onclick="togglePass('signupPassword','eye1')"><i class="fas fa-eye" id="eye1"></i></button>
+          </div>
+          <div class="strength-bar"><div class="strength-fill" id="strengthFill"></div></div>
+          <span class="strength-label" id="strengthLabel"></span>
+          <span class="err" id="passwordErr"></span>
+        </div>
+
+        <div class="field-group">
+          <label>Confirm Password</label>
+          <div class="input-wrap">
+            <i class="fas fa-lock"></i>
+            <input type="password" id="confirmPassword" placeholder="Repeat password" />
+            <button type="button" class="eye-btn" onclick="togglePass('confirmPassword','eye2')"><i class="fas fa-eye" id="eye2"></i></button>
+          </div>
+          <span class="err" id="confirmErr"></span>
+        </div>
+
+        <label class="checkbox-label">
+          <input type="checkbox" id="agreeTerms" />
+          <span>I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a></span>
+        </label>
+
+        <button type="submit" class="btn-primary" id="signupBtn">
+          <span>Create Account</span>
+          <i class="fas fa-arrow-right"></i>
+        </button>
+      </form>
+
+      <p class="switch-auth">Already have an account? <a href="login.html">Sign In</a></p>
+    </div>
+  </div>
+
+  <script src="auth.js"></script>
+</body>
+</html>

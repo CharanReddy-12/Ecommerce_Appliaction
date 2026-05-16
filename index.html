@@ -1,0 +1,849 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NexTech – Premium Electronics Store</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <!-- ══════════ LOADER ══════════ -->
+    <div id="loader" class="loader-overlay">
+      <div class="loader-inner">
+        <div class="loader-logo">
+          <i class="fas fa-bolt"></i><span>NexTech</span>
+        </div>
+        <div class="loader-ring"></div>
+        <div class="loader-bar"><div class="loader-progress"></div></div>
+        <p class="loader-text">Loading premium experience...</p>
+      </div>
+    </div>
+
+    <!-- TOAST -->
+    <div id="toastContainer" class="toast-container"></div>
+    <!-- SCROLL TOP -->
+    <button
+      id="scrollTop"
+      class="scroll-top-btn"
+      onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
+    >
+      <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- ══════════ NAVBAR ══════════ -->
+    <nav class="navbar" id="navbar">
+      <div class="nav-inner">
+        <a href="index.html" class="nav-logo">
+          <div class="logo-icon"><i class="fas fa-bolt"></i></div>
+          <span>NexTech</span>
+        </a>
+        <div class="search-bar">
+          <select id="catSelect" class="search-cat">
+            <option value="">All Categories</option>
+            <option value="smartphones">Smartphones</option>
+            <option value="laptops">Laptops</option>
+            <option value="headphones">Headphones</option>
+            <option value="smartwatches">Smartwatches</option>
+            <option value="cameras">Cameras</option>
+            <option value="gaming">Gaming</option>
+            <option value="tablets">Tablets</option>
+            <option value="speakers">Speakers</option>
+            <option value="monitors">Monitors</option>
+            <option value="accessories">Accessories</option>
+          </select>
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Search smartphones, laptops, cameras..."
+            oninput="handleSearch()"
+          />
+          <button class="search-btn" onclick="handleSearch()">
+            <i class="fas fa-search"></i>
+          </button>
+        </div>
+        <div class="nav-actions">
+          <button
+            class="nav-icon-btn"
+            id="themeToggle"
+            onclick="toggleTheme()"
+            title="Toggle Theme"
+          >
+            <i class="fas fa-moon" id="themeIcon"></i>
+          </button>
+          <a href="cart.html" class="nav-icon-btn cart-icon"
+            ><i class="fas fa-shopping-cart"></i
+            ><span class="badge" id="cartBadge">0</span></a
+          >
+          <div class="nav-user" id="navUser">
+            <a href="login.html" class="btn-signin"
+              ><i class="fas fa-user"></i><span>Sign In</span></a
+            >
+          </div>
+          <button class="hamburger" id="hamburger" onclick="toggleMobileMenu()">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+      <div class="cat-bar">
+        <div class="cat-bar-inner">
+          <button
+            class="cat-pill active"
+            data-cat="all"
+            onclick="filterCategory('all')"
+          >
+            <i class="fas fa-th"></i> All
+          </button>
+          <button
+            class="cat-pill"
+            data-cat="smartphones"
+            onclick="filterCategory('smartphones')"
+          >
+            <i class="fas fa-mobile-alt"></i> Smartphones
+          </button>
+          <button
+            class="cat-pill"
+            data-cat="laptops"
+            onclick="filterCategory('laptops')"
+          >
+            <i class="fas fa-laptop"></i> Laptops
+          </button>
+          <button
+            class="cat-pill"
+            data-cat="headphones"
+            onclick="filterCategory('headphones')"
+          >
+            <i class="fas fa-headphones-alt"></i> Audio
+          </button>
+          <button
+            class="cat-pill"
+            data-cat="smartwatches"
+            onclick="filterCategory('smartwatches')"
+          >
+            <i class="fas fa-clock"></i> Watches
+          </button>
+          <button
+            class="cat-pill"
+            data-cat="cameras"
+            onclick="filterCategory('cameras')"
+          >
+            <i class="fas fa-camera"></i> Cameras
+          </button>
+          <button
+            class="cat-pill"
+            data-cat="gaming"
+            onclick="filterCategory('gaming')"
+          >
+            <i class="fas fa-gamepad"></i> Gaming
+          </button>
+          <button
+            class="cat-pill"
+            data-cat="tablets"
+            onclick="filterCategory('tablets')"
+          >
+            <i class="fas fa-tablet-alt"></i> Tablets
+          </button>
+          <button
+            class="cat-pill"
+            data-cat="speakers"
+            onclick="filterCategory('speakers')"
+          >
+            <i class="fas fa-volume-up"></i> Speakers
+          </button>
+          <button
+            class="cat-pill"
+            data-cat="monitors"
+            onclick="filterCategory('monitors')"
+          >
+            <i class="fas fa-desktop"></i> Monitors
+          </button>
+          <button
+            class="cat-pill"
+            data-cat="accessories"
+            onclick="filterCategory('accessories')"
+          >
+            <i class="fas fa-plug"></i> Accessories
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer">
+      <div class="drawer-header">
+        <a href="index.html" class="nav-logo" style="text-decoration: none"
+          ><div class="logo-icon"><i class="fas fa-bolt"></i></div>
+          <span>NexTech</span></a
+        >
+        <button onclick="toggleMobileMenu()" class="drawer-close">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <nav class="drawer-nav">
+        <a href="index.html"><i class="fas fa-home"></i> Home</a>
+        <a href="cart.html"><i class="fas fa-shopping-cart"></i> Cart</a>
+        <a href="login.html" id="mobileAuthLink"
+          ><i class="fas fa-user"></i> Sign In</a
+        >
+      </nav>
+    </div>
+    <div
+      class="drawer-backdrop"
+      id="drawerBackdrop"
+      onclick="toggleMobileMenu()"
+    ></div>
+
+    <!-- ══════════ HERO CAROUSEL ══════════ -->
+    <section class="hero">
+      <div class="carousel" id="heroCarousel">
+        <div class="carousel-track" id="carouselTrack">
+          <div class="slide slide-1">
+            <div class="slide-bg-art">
+              <div class="art-circle c1"></div>
+              <div class="art-circle c2"></div>
+              <div class="art-circle c3"></div>
+            </div>
+            <div class="slide-content">
+              <span class="slide-badge">🔥 New Launch</span>
+              <h1>iPhone 16<br /><em class="gw-cyan">Pro Max</em></h1>
+              <p>
+                Titanium. Precision. Power. A18 Pro chip with 48MP ProRAW camera
+                system and all-day battery.
+              </p>
+              <div class="slide-price">
+                <span class="old-price">₹1,49,900</span
+                ><span class="new-price">₹1,34,900</span
+                ><span class="dis-badge">10% OFF</span>
+              </div>
+              <div class="slide-btns">
+                <button class="btn-hero-primary" onclick="addToCartById(1)">
+                  <i class="fas fa-cart-plus"></i> Add to Cart
+                </button>
+                <button
+                  class="btn-hero-sec"
+                  onclick="filterCategory('smartphones')"
+                >
+                  Explore <i class="fas fa-arrow-right"></i>
+                </button>
+              </div>
+            </div>
+            <div class="slide-img">
+              <div class="img-glow glow-cyan"></div>
+              <img
+                src="https://images.unsplash.com/photo-1663499482523-1c0c1bae4ce1?w=460&h=540&fit=crop&q=90"
+                alt="iPhone 16 Pro Max"
+              />
+            </div>
+          </div>
+
+          <div class="slide slide-2">
+            <div class="slide-bg-art">
+              <div class="art-circle c1"></div>
+              <div class="art-circle c2"></div>
+              <div class="art-circle c3"></div>
+            </div>
+            <div class="slide-content">
+              <span class="slide-badge">⭐ Best Seller</span>
+              <h1>MacBook Pro<br /><em class="gw-purple">M4 Chip</em></h1>
+              <p>
+                Supercharged by M4. Up to 24-core GPU, 32GB unified memory and
+                22hr battery life.
+              </p>
+              <div class="slide-price">
+                <span class="old-price">₹2,49,900</span
+                ><span class="new-price">₹2,14,900</span
+                ><span class="dis-badge">14% OFF</span>
+              </div>
+              <div class="slide-btns">
+                <button class="btn-hero-primary" onclick="addToCartById(4)">
+                  <i class="fas fa-cart-plus"></i> Add to Cart
+                </button>
+                <button
+                  class="btn-hero-sec"
+                  onclick="filterCategory('laptops')"
+                >
+                  Explore <i class="fas fa-arrow-right"></i>
+                </button>
+              </div>
+            </div>
+            <div class="slide-img">
+              <div class="img-glow glow-purple"></div>
+              <img
+                src="https://images.unsplash.com/photo-1541807084-5c52b6b3adef?w=460&h=540&fit=crop&q=90"
+                alt="MacBook Pro M4"
+              />
+            </div>
+          </div>
+
+          <div class="slide slide-3">
+            <div class="slide-bg-art">
+              <div class="art-circle c1"></div>
+              <div class="art-circle c2"></div>
+              <div class="art-circle c3"></div>
+            </div>
+            <div class="slide-content">
+              <span class="slide-badge">🎵 Trending</span>
+              <h1>Sony<br /><em class="gw-green">WH-1000XM5</em></h1>
+              <p>
+                Industry-leading noise cancellation. 30hr battery life and 8-mic
+                crystal-clear call quality.
+              </p>
+              <div class="slide-price">
+                <span class="old-price">₹34,990</span
+                ><span class="new-price">₹24,990</span
+                ><span class="dis-badge">28% OFF</span>
+              </div>
+              <div class="slide-btns">
+                <button class="btn-hero-primary" onclick="addToCartById(7)">
+                  <i class="fas fa-cart-plus"></i> Add to Cart
+                </button>
+                <button
+                  class="btn-hero-sec"
+                  onclick="filterCategory('headphones')"
+                >
+                  Explore <i class="fas fa-arrow-right"></i>
+                </button>
+              </div>
+            </div>
+            <div class="slide-img">
+              <div class="img-glow glow-green"></div>
+              <img
+                src="https://images.unsplash.com/photo-1618366712010-f4ae9c647dcb?w=460&h=540&fit=crop&q=90"
+                alt="Sony WH-1000XM5"
+              />
+            </div>
+          </div>
+
+          <div class="slide slide-4">
+            <div class="slide-bg-art">
+              <div class="art-circle c1"></div>
+              <div class="art-circle c2"></div>
+              <div class="art-circle c3"></div>
+            </div>
+            <div class="slide-content">
+              <span class="slide-badge">🎮 Hot Deal</span>
+              <h1>
+                PlayStation 5<br /><em class="gw-orange">Digital Edition</em>
+              </h1>
+              <p>
+                Next-gen gaming. Ultra-high speed SSD, 3D Audio, and the
+                revolutionary DualSense controller.
+              </p>
+              <div class="slide-price">
+                <span class="old-price">₹54,990</span
+                ><span class="new-price">₹44,990</span
+                ><span class="dis-badge">18% OFF</span>
+              </div>
+              <div class="slide-btns">
+                <button class="btn-hero-primary" onclick="addToCartById(15)">
+                  <i class="fas fa-cart-plus"></i> Add to Cart
+                </button>
+                <button class="btn-hero-sec" onclick="filterCategory('gaming')">
+                  Explore <i class="fas fa-arrow-right"></i>
+                </button>
+              </div>
+            </div>
+            <div class="slide-img">
+              <div class="img-glow glow-orange"></div>
+              <img
+                src="https://images.unsplash.com/photo-1607853202273-797f1c22a38e?w=460&h=540&fit=crop&q=90"
+                alt="PlayStation 5"
+              />
+            </div>
+          </div>
+        </div>
+        <button class="carousel-btn prev" onclick="prevSlide()">
+          <i class="fas fa-chevron-left"></i>
+        </button>
+        <button class="carousel-btn next" onclick="nextSlide()">
+          <i class="fas fa-chevron-right"></i>
+        </button>
+        <div class="carousel-dots" id="carouselDots"></div>
+        <div class="carousel-progress">
+          <div class="carousel-progress-fill" id="carouselProgress"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ MARQUEE ══════════ -->
+    <div class="marquee-bar">
+      <div class="marquee-track">
+        <span class="mi"><i class="fas fa-box"></i> 2M+ Products</span>
+        <span class="mi"><i class="fas fa-users"></i> 5M+ Customers</span>
+        <span class="mi"><i class="fas fa-star"></i> 4.8★ Rating</span>
+        <span class="mi"
+          ><i class="fas fa-shipping-fast"></i> Free Shipping ₹999+</span
+        >
+        <span class="mi"
+          ><i class="fas fa-shield-alt"></i> 2-Year Warranty</span
+        >
+        <span class="mi"><i class="fas fa-undo"></i> 30-Day Returns</span>
+        <span class="mi"><i class="fas fa-headset"></i> 24/7 Support</span>
+        <span class="mi"><i class="fas fa-lock"></i> Secure Payments</span>
+        <span class="mi"><i class="fas fa-box"></i> 2M+ Products</span>
+        <span class="mi"><i class="fas fa-users"></i> 5M+ Customers</span>
+        <span class="mi"><i class="fas fa-star"></i> 4.8★ Rating</span>
+        <span class="mi"
+          ><i class="fas fa-shipping-fast"></i> Free Shipping ₹999+</span
+        >
+        <span class="mi"
+          ><i class="fas fa-shield-alt"></i> 2-Year Warranty</span
+        >
+        <span class="mi"><i class="fas fa-undo"></i> 30-Day Returns</span>
+        <span class="mi"><i class="fas fa-headset"></i> 24/7 Support</span>
+        <span class="mi"><i class="fas fa-lock"></i> Secure Payments</span>
+      </div>
+    </div>
+
+    <!-- ══════════ CATEGORY SHOWCASE ══════════ -->
+    <section class="section cat-showcase-section">
+      <div class="container">
+        <div class="section-title-wrap">
+          <h2 class="section-title">
+            Shop by <span class="title-accent">Category</span>
+          </h2>
+          <p class="section-sub">
+            Explore our wide range of premium electronics
+          </p>
+        </div>
+        <div class="cat-showcase-grid">
+          <div
+            class="cat-card cat-large"
+            onclick="filterCategory('smartphones')"
+            style="--cc: #00d4ff"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=560&h=420&fit=crop&q=85"
+              alt="Smartphones"
+            />
+            <div class="cat-card-overlay">
+              <i class="fas fa-mobile-alt"></i><span>Smartphones</span
+              ><small>500+ Products</small>
+            </div>
+          </div>
+          <div
+            class="cat-card"
+            onclick="filterCategory('laptops')"
+            style="--cc: #7b2fff"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=420&h=280&fit=crop&q=85"
+              alt="Laptops"
+            />
+            <div class="cat-card-overlay">
+              <i class="fas fa-laptop"></i><span>Laptops</span
+              ><small>300+ Products</small>
+            </div>
+          </div>
+          <div
+            class="cat-card"
+            onclick="filterCategory('headphones')"
+            style="--cc: #00e5a0"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1583394838336-acd977736f90?w=420&h=280&fit=crop&q=85"
+              alt="Headphones"
+            />
+            <div class="cat-card-overlay">
+              <i class="fas fa-headphones-alt"></i><span>Headphones</span
+              ><small>200+ Products</small>
+            </div>
+          </div>
+          <div
+            class="cat-card"
+            onclick="filterCategory('gaming')"
+            style="--cc: #ff6b35"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1592840496694-26d035b52b48?w=420&h=280&fit=crop&q=85"
+              alt="Gaming"
+            />
+            <div class="cat-card-overlay">
+              <i class="fas fa-gamepad"></i><span>Gaming</span
+              ><small>150+ Products</small>
+            </div>
+          </div>
+          <div
+            class="cat-card"
+            onclick="filterCategory('cameras')"
+            style="--cc: #ff4d6d"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1516724562728-afc824a36e84?w=420&h=280&fit=crop&q=85"
+              alt="Cameras"
+            />
+            <div class="cat-card-overlay">
+              <i class="fas fa-camera"></i><span>Cameras</span
+              ><small>180+ Products</small>
+            </div>
+          </div>
+          <div
+            class="cat-card"
+            onclick="filterCategory('smartwatches')"
+            style="--cc: #ffd32a"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1544117519-31a4b719223d?w=420&h=280&fit=crop&q=85"
+              alt="Smartwatches"
+            />
+            <div class="cat-card-overlay">
+              <i class="fas fa-clock"></i><span>Smartwatches</span
+              ><small>120+ Products</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ PRODUCTS ══════════ -->
+    <section class="section products-section" id="trendingSection">
+      <div class="container">
+        <div class="products-header">
+          <div class="section-title-wrap">
+            <h2 class="section-title">
+              <i class="fas fa-fire" style="color: #ff6b35"></i> Trending
+              <span class="title-accent">Products</span>
+            </h2>
+            <p class="section-sub" id="productCount">Showing all products</p>
+          </div>
+          <div class="products-controls">
+            <select
+              id="sortSelect"
+              onchange="sortProducts()"
+              class="sort-select"
+            >
+              <option value="default">✦ Featured</option>
+              <option value="price-asc">Price: Low → High</option>
+              <option value="price-desc">Price: High → Low</option>
+              <option value="rating">Top Rated</option>
+              <option value="discount">Best Discount</option>
+            </select>
+          </div>
+        </div>
+        <div class="products-grid" id="productsGrid"></div>
+        <div id="noResults" class="no-results" style="display: none">
+          <div class="no-results-icon"><i class="fas fa-search-minus"></i></div>
+          <h3>No products found</h3>
+          <p>Try a different search or browse another category.</p>
+          <button onclick="filterCategory('all')" class="btn-outline-accent">
+            <i class="fas fa-th"></i> View All
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ DEAL OF THE DAY ══════════ -->
+    <section class="deal-section">
+      <div class="container">
+        <div class="deal-card">
+          <div class="deal-orbs">
+            <div class="deal-orb o1"></div>
+            <div class="deal-orb o2"></div>
+          </div>
+          <div class="deal-info">
+            <div class="deal-top-row">
+              <span class="deal-tag"
+                ><i class="fas fa-fire"></i> Deal of the Day</span
+              >
+              <div class="countdown" id="countdown">
+                <div class="cd-box">
+                  <span id="cdH">08</span><small>HRS</small>
+                </div>
+                <div class="cd-sep">:</div>
+                <div class="cd-box">
+                  <span id="cdM">34</span><small>MIN</small>
+                </div>
+                <div class="cd-sep">:</div>
+                <div class="cd-box">
+                  <span id="cdS">22</span><small>SEC</small>
+                </div>
+              </div>
+            </div>
+            <h2>Samsung Galaxy S24 Ultra</h2>
+            <div class="deal-features">
+              <span><i class="fas fa-camera"></i> 200MP Camera</span>
+              <span><i class="fas fa-microchip"></i> Snapdragon 8 Gen 3</span>
+              <span><i class="fas fa-pen"></i> S Pen</span>
+              <span><i class="fas fa-battery-full"></i> 5000mAh</span>
+            </div>
+            <div class="deal-price">
+              <span class="d-old">₹1,34,999</span
+              ><span class="d-new">₹89,999</span
+              ><span class="d-pct">33% OFF</span>
+            </div>
+            <div class="deal-stock">
+              <span>Only 12 left in stock!</span>
+              <div class="stock-bar">
+                <div class="stock-fill" style="width: 20%"></div>
+              </div>
+            </div>
+            <div class="deal-btns">
+              <button class="btn-deal" onclick="addToCartById(2)">
+                <i class="fas fa-cart-plus"></i> Add to Cart
+              </button>
+              <button
+                class="btn-deal-sec"
+                onclick="
+                  addToCartById(2);
+                  setTimeout(() => (window.location.href = 'cart.html'), 400);
+                "
+              >
+                <i class="fas fa-bolt"></i> Buy Now
+              </button>
+            </div>
+          </div>
+          <div class="deal-img">
+            <div class="deal-img-glow"></div>
+            <img
+              src="https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?w=440&h=520&fit=crop&q=90"
+              alt="Samsung Galaxy S24 Ultra"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ PROMO BANNERS ══════════ -->
+    <section class="section promo-section">
+      <div class="container">
+        <div class="promo-grid">
+          <div class="promo-card" onclick="filterCategory('laptops')">
+            <img
+              src="https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?w=700&h=280&fit=crop&q=85"
+              alt="Laptops"
+            />
+            <div class="promo-overlay">
+              <span class="promo-badge">Up to 30% Off</span>
+              <h3>Premium Laptops</h3>
+              <p>Work smarter, perform better</p>
+              <span class="promo-cta"
+                >Shop Now <i class="fas fa-arrow-right"></i
+              ></span>
+            </div>
+          </div>
+          <div class="promo-card" onclick="filterCategory('cameras')">
+            <img
+              src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=700&h=280&fit=crop&q=85"
+              alt="Cameras"
+            />
+            <div class="promo-overlay">
+              <span class="promo-badge">New Arrivals</span>
+              <h3>Pro Cameras</h3>
+              <p>Capture every perfect moment</p>
+              <span class="promo-cta"
+                >Shop Now <i class="fas fa-arrow-right"></i
+              ></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ TESTIMONIALS ══════════ -->
+    <section class="section testimonials-section">
+      <div class="container">
+        <div class="section-title-wrap center">
+          <h2 class="section-title">
+            Loved by <span class="title-accent">Millions</span>
+          </h2>
+          <p class="section-sub">
+            Real reviews from real customers across India
+          </p>
+        </div>
+        <div class="testimonials-grid">
+          <div class="testimonial-card t-featured">
+            <div class="t-quote"><i class="fas fa-quote-left"></i></div>
+            <div class="stars">★★★★★</div>
+            <p>
+              "Amazing experience! Got my MacBook in 24 hours with free express
+              shipping. 100% genuine product. NexTech is my go-to for all
+              electronics!"
+            </p>
+            <div class="reviewer">
+              <div class="avatar av-1">AR</div>
+              <div>
+                <strong>Arjun Reddy</strong><span>Mumbai</span
+                ><span class="verified"
+                  ><i class="fas fa-check-circle"></i> Verified</span
+                >
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <div class="t-quote"><i class="fas fa-quote-left"></i></div>
+            <div class="stars">★★★★★</div>
+            <p>
+              "NexTech saved me ₹15,000 on my Sony camera. Best prices anywhere
+              in India!"
+            </p>
+            <div class="reviewer">
+              <div class="avatar av-2">PS</div>
+              <div>
+                <strong>Priya Sharma</strong><span>Bengaluru</span
+                ><span class="verified"
+                  ><i class="fas fa-check-circle"></i> Verified</span
+                >
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <div class="t-quote"><i class="fas fa-quote-left"></i></div>
+            <div class="stars">★★★★☆</div>
+            <p>
+              "Customer support is incredible. Query at midnight, response in
+              minutes. Truly 24/7!"
+            </p>
+            <div class="reviewer">
+              <div class="avatar av-3">KM</div>
+              <div>
+                <strong>Karan Malhotra</strong><span>Delhi</span
+                ><span class="verified"
+                  ><i class="fas fa-check-circle"></i> Verified</span
+                >
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <div class="t-quote"><i class="fas fa-quote-left"></i></div>
+            <div class="stars">★★★★★</div>
+            <p>
+              "Returned a laptop in 5 days, refund in 2 days. Return process was
+              absolutely seamless!"
+            </p>
+            <div class="reviewer">
+              <div class="avatar av-4">NJ</div>
+              <div>
+                <strong>Neha Joshi</strong><span>Pune</span
+                ><span class="verified"
+                  ><i class="fas fa-check-circle"></i> Verified</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="trust-stats">
+          <div class="trust-stat">
+            <span class="ts-num">5M+</span
+            ><span class="ts-label">Happy Customers</span>
+          </div>
+          <div class="trust-divider"></div>
+          <div class="trust-stat">
+            <span class="ts-num">4.8★</span
+            ><span class="ts-label">Average Rating</span>
+          </div>
+          <div class="trust-divider"></div>
+          <div class="trust-stat">
+            <span class="ts-num">98%</span
+            ><span class="ts-label">Satisfaction Rate</span>
+          </div>
+          <div class="trust-divider"></div>
+          <div class="trust-stat">
+            <span class="ts-num">2M+</span
+            ><span class="ts-label">Orders Delivered</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ NEWSLETTER ══════════ -->
+    <section class="newsletter-section">
+      <div class="container">
+        <div class="newsletter-card">
+          <div class="nl-orbs">
+            <div class="nl-orb o1"></div>
+            <div class="nl-orb o2"></div>
+          </div>
+          <div class="nl-icon"><i class="fas fa-envelope-open-text"></i></div>
+          <div class="nl-text">
+            <h3>Stay Ahead of the Curve</h3>
+            <p>
+              Exclusive deals, early access to launches, and tech news —
+              straight to your inbox.
+            </p>
+          </div>
+          <div class="nl-form-wrap">
+            <div class="nl-form">
+              <input
+                type="email"
+                id="nlEmail"
+                placeholder="Your email address..."
+              />
+              <button onclick="subscribeNewsletter()">
+                <i class="fas fa-paper-plane"></i> Subscribe
+              </button>
+            </div>
+            <p class="nl-privacy">
+              <i class="fas fa-shield-alt"></i> No spam. Unsubscribe anytime.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ FOOTER ══════════ -->
+    <footer class="footer">
+      <div class="footer-top">
+        <div class="container">
+          <div class="footer-grid">
+            <div class="footer-brand">
+              <div class="footer-logo"><i class="fas fa-bolt"></i> NexTech</div>
+              <p>
+                India's most trusted electronics marketplace. Premium products,
+                unbeatable prices, world-class service since 2019.
+              </p>
+              <div class="social-links">
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+              </div>
+            </div>
+            <div class="footer-col">
+              <h4>Shop</h4>
+              <a href="#" onclick="filterCategory('smartphones')"
+                >Smartphones</a
+              >
+              <a href="#" onclick="filterCategory('laptops')">Laptops</a>
+              <a href="#" onclick="filterCategory('headphones')">Headphones</a>
+              <a href="#" onclick="filterCategory('cameras')">Cameras</a>
+              <a href="#" onclick="filterCategory('gaming')">Gaming</a>
+            </div>
+            <div class="footer-col">
+              <h4>Support</h4>
+              <a href="#">Track Order</a><a href="#">Returns</a>
+              <a href="#">Warranty</a><a href="#">Help Center</a
+              ><a href="#">Contact</a>
+            </div>
+            <div class="footer-col">
+              <h4>Company</h4>
+              <a href="#">About Us</a><a href="#">Careers</a>
+              <a href="#">Privacy Policy</a><a href="#">Terms of Use</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom-bar">
+        <div class="container">
+          <p>
+            © 2025 NexTech Electronics. All rights reserved. Made with
+            <i class="fas fa-heart" style="color: #ff4d6d"></i> in India.
+          </p>
+          <div class="payment-icons">
+            <i class="fab fa-cc-visa"></i><i class="fab fa-cc-mastercard"></i>
+            <i class="fab fa-cc-paypal"></i><i class="fab fa-google-pay"></i
+            ><i class="fab fa-cc-amex"></i>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
